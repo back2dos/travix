@@ -15,7 +15,6 @@ if (!haxeVersion) {
 const testWorkspace = join(runnerTemp, 'travix-test');
 const hxmlFiles = [
   'ansi.hxml',
-  'hx3compat.hxml',
   'hx4compat.hxml',
   'tink_chunk.hxml',
   'tink_cli.hxml',

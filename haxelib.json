@@ -3,15 +3,19 @@
 	"description": "Travis helper for Haxe",
 	"classPath": "src",
 	"dependencies": {
-		"hx3compat": "",
 		"tink_cli": ""
 	},
 	"url": "http://github.com/back2dos/travix/",
 	"contributors": ["back2dos", "kevinresol", "ciscoheat", "vegardit"],
 	"version": "0.16.0",
 	"postDownload": "haxe -cp src --run travix.PostDownload",
-	"releasenote": "Add missing run script.",
+	"releasenote": "Compile with haxe instead of shipping run.n; drop the auth command and hx3compat.",
 	"main": "Run",
 	"tags": ["ci", "travis", "build", "tool"],
+	"travix": {
+		"release": {
+			"files": ["haxelib.json", "README.md", "LICENSE", "extraParams.hxml", "Run.hx", "src"]
+		}
+	},
 	"license": "MIT"
 }
