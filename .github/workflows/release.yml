@@ -1,0 +1,26 @@
+name: Release
+
+# Releases to haxelib when a version tag (e.g. 0.16.0) is pushed. The version is taken from the tag.
+on:
+  push:
+    tags:
+    - '*'
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+
+    - uses: lix-pm/setup-lix@master
+
+    - name: Install Haxe and libraries
+      run: lix download
+
+    - name: Release to haxelib
+      run: lix run travix release
+      env:
+        HAXELIB_AUTH: ${{ secrets.HAXELIB_AUTH }}
