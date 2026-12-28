@@ -71,11 +71,11 @@ class ReleaseCommand {
 		
 		switch Sys.getEnv('HAXELIB_AUTH') {
 			case null:
-				error('Haxelib credentials missing. Use travix_auth to set it up.');
+				error('Haxelib credentials missing. Set HAXELIB_AUTH to user:password.');
 				
 			case v:
 				var i = v.indexOf(':');
-				if(i == -1) error('Incorrect format for the haxelib credentials. Use travix_auth to set it up.');
+				if(i == -1) error('Incorrect format for the haxelib credentials. Set HAXELIB_AUTH to user:password.');
 				var user = v.substr(0, i);
 				var pass = v.substr(i + 1);
 				Sys.println('== Submitting haxelib');

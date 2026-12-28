@@ -3,4 +3,4 @@
 -neko run.n
 
 -lib tink_cli
---no-traces
+-D no-traces
